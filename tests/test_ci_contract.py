@@ -72,7 +72,7 @@ def test_workflow_uses_required_unix_runner_triggers_and_canonical_gate() -> Non
     assert "workflow_dispatch:" in workflow
     assert "runs-on: ${{ matrix.os }}" in workflow
     assert '"os":"ubuntu-latest","python":"3.11"' in workflow
-    assert '"os":"macos-14","python":"3.14"' in workflow
+    assert '"os":"macos-15","python":"3.14"' in workflow
     assert "macos-latest" not in workflow
     assert "self-hosted" not in workflow
     assert "PYTHON=.venv/bin/python scripts/validate_phase0.sh" in workflow

@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"verify","os":"ubuntu-latest","python":"3.11"},{"check":"compatibility-macos","os":"macos-14","python":"3.14"}]' || '[{"check":"verify","os":"ubuntu-latest","python":"3.11"}]') }}
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"verify","os":"ubuntu-latest","python":"3.11"},{"check":"compatibility-macos","os":"macos-15","python":"3.14"}]' || '[{"check":"verify","os":"ubuntu-latest","python":"3.11"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
