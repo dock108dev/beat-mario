@@ -104,8 +104,9 @@ is a development build without a PyPI audit record. For that exact URL and SHA-2
 only, the audit checks the ancestor release 13.0.0, retains the raw findings, and
 counts all except GHSA-rr9w-vmjp-9cg9 fixed by that commit. Tests exercise both
 affected ImageMath operators. This comparison cannot identify issues introduced
-only after 13.0.0. Restore a fixed PyPI release and remove the temporary comparison
-once one ships.
+only after 13.0.0. Once a fixed PyPI release ships, restore a released version,
+remove the temporary comparison and drop the PyScreeze development-version
+compatibility code in the Mednafen backend.
 
 ### Evidence and failure semantics
 

@@ -70,3 +70,18 @@ def test_process_output_does_not_retain_private_game_path(tmp_path: Path) -> Non
     assert emulator.output == "mednafen output captured (" + str(
         len(f"opened {game_path} with private diagnostics")
     ) + " characters; content redacted)"
+
+
+def test_keyboard_backend_preserves_pillow_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    import PIL
+    from importlib.metadata import version
+
+    mednafen = importlib.import_module("smb3_agent.backends.mednafen")
+    assert PIL.__version__ == version("Pillow")
+    assert mednafen.pyautogui.FAILSAFE
+
+    monkeypatch.setattr(PIL, "__version__", "13.1.0.dev0")
+    monkeypatch.setitem(sys.modules, "pyscreeze", None)
+    with pytest.raises(ModuleNotFoundError, match="pyscreeze"):
+        mednafen._load_pyautogui()
+    assert PIL.__version__ == "13.1.0.dev0"
