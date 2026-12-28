@@ -97,6 +97,16 @@ workflow on the intended branch. If a merge queue is enabled, add `merge_group`
 to the required jobs before enabling it.
 No reusable workflow/composite is needed: the native matrix reuses one job body.
 
+### Pillow source audit
+
+The temporary, hash-pinned [Pillow fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08)
+is a development build without a PyPI audit record. For that exact URL and SHA-256
+only, the audit checks the ancestor release 13.0.0, retains the raw findings, and
+counts all except GHSA-rr9w-vmjp-9cg9 fixed by that commit. Tests exercise both
+affected ImageMath operators. This comparison cannot identify issues introduced
+only after 13.0.0. Restore a fixed PyPI release and remove the temporary comparison
+once one ships.
+
 ### Evidence and failure semantics
 
 `ci_report.py` receives explicit required step outcomes and validates required

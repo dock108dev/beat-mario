@@ -13,7 +13,9 @@ and [known limitations](docs/known-limitations.md).
 ## Source launch
 
 Use Python 3.11+, uv, the exact Node version in `minecraft-worker/.nvmrc`, Java 21,
-and an explicitly [configured AI provider](docs/ai-provider.md). From the repository root:
+and an explicitly [configured AI provider](docs/ai-provider.md). Install the
+[Pillow build prerequisites](docs/development.md#environment-and-commands),
+then run these commands from the repository root:
 
 ```bash
 uv sync --locked --all-extras

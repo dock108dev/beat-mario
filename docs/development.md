@@ -2,6 +2,11 @@
 
 ## Environment and commands
 
+Until PyPI ships a fix for [GHSA-rr9w-vmjp-9cg9](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9),
+the lock builds Pillow from the hash-verified upstream fix. Install Xcode Command
+Line Tools and `brew install jpeg-turbo` on macOS, or `sudo apt install g++ libjpeg-dev
+zlib1g-dev libwebp-dev libfreetype-dev` on Ubuntu.
+
 From the repository root, use Python 3.11+ and the Node version in
 `minecraft-worker/.nvmrc`:
 
