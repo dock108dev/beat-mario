@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"verify","os":"ubuntu-latest","python":"3.11"},{"check":"compatibility-macos","os":"macos-14","python":"3.14"}]' || '[{"check":"verify","os":"ubuntu-latest","python":"3.11"}]') }}
+        include: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '[{"check":"verify","os":"ubuntu-latest","python":"3.11"},{"check":"compatibility-macos","os":"macos-15","python":"3.14"}]' || '[{"check":"verify","os":"ubuntu-latest","python":"3.11"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
@@ -52,6 +52,15 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
           cache-suffix: ${{ matrix.os }}-${{ matrix.python }}
+
+      - name: Install Pillow source build dependencies
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends g++ libjpeg-dev zlib1g-dev libwebp-dev libfreetype-dev
+          else
+            brew list --versions jpeg-turbo || brew install jpeg-turbo
+          fi
 
       - name: Install locked development dependencies
         run: uv sync --locked --all-extras --python "${{ matrix.python }}"

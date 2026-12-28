@@ -8,9 +8,28 @@ from pathlib import Path
 
 from ApplicationServices import AXIsProcessTrusted
 import mss
-import pyautogui
+import PIL
 import Quartz
 from PIL import Image, ImageStat
+
+
+def _load_pyautogui():
+    # PyScreeze 1.0.1 parses each Pillow version segment as an integer.
+    # Keep the original version for Pillow's own binary check and expose
+    # only the numeric release during import of this one dependency.
+    version = PIL.__version__
+    if version == "13.1.0.dev0":
+        try:
+            PIL.__version__ = version.removesuffix(".dev0")
+            import pyscreeze  # noqa: F401
+        finally:
+            PIL.__version__ = version
+    import pyautogui
+
+    return pyautogui
+
+
+pyautogui = _load_pyautogui()
 
 
 @dataclass(frozen=True)

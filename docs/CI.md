@@ -64,7 +64,7 @@ are sufficient for ordinary small changes; see [development](development.md).
 ## Platforms and check coverage
 
 The `verify` check keeps its name and Linux/Python 3.11 PR/main responsibilities.
-Weekly/manual runs additionally execute `compatibility-macos` on `macos-14` arm64
+Weekly/manual runs additionally execute `compatibility-macos` on `macos-15` arm64
 with Python 3.14, using the same steps and exact Node pin. The matrix does not fail
 fast: each environment retains its own evidence. Installation selects the matrix
 Python explicitly; fresh wheel checks use that same interpreter. A cold export
@@ -84,7 +84,7 @@ proof those files exist in GitHub. Commit scope must include required new files.
 | Existing Python inventory | CI / verify and compatibility-macos / `scripts/ci_python_audit.py` | Weekly/manual | Blocking audit job outcome | pip-audit 2.9.0, all locked extras, current platform markers; all known findings fail, severity unavailable |
 | Existing npm inventory | CI / minecraft-worker / `scripts/ci_npm_audit.py` | Weekly/manual | Blocking at high/critical | Registry advisory inventory; timeout/error yields unavailable report and failure |
 | Credential/asset hygiene | CI / verify / `scripts/security_check.py` | All events | Blocking | High-confidence patterns and forbidden assets; not comprehensive secret detection or a SAST certification |
-| Compatibility | CI / compatibility-macos | Weekly/manual, macOS 14 arm64/Python 3.14 | Scheduled assurance | Mac dependencies and newer Python; Linux stays the fast PR platform. Native permissions/gameplay remain untested |
+| Compatibility | CI / compatibility-macos | Weekly/manual, macOS 15 arm64/Python 3.14 | Scheduled assurance | Mac dependencies and newer Python; Linux stays the fast PR platform. Native permissions/gameplay remain untested |
 | Size/performance | CI / verify / build sizes, JUnit durations | All events | Advisory | Bytes and seconds retained, no matched baseline/budget; live-game performance needs separately authorized game trials |
 | Type checking/full-tree formatting | N/A | — | Deferred | No existing typed or formatter-clean baseline; avoid broad application rewrites. CI-tool formatting is enforced now |
 | Browser accessibility/native installation | N/A as hosted gate | — | Unverified | Manual visual review is separate; no browser fixture runner is yet a maintained CI dependency, no signed build authority |
@@ -96,6 +96,17 @@ Recommended branch-protection checks are `verify`, `minecraft-worker` and
 workflow on the intended branch. If a merge queue is enabled, add `merge_group`
 to the required jobs before enabling it.
 No reusable workflow/composite is needed: the native matrix reuses one job body.
+
+### Pillow source audit
+
+The temporary, hash-pinned [Pillow fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08)
+is a development build without a PyPI audit record. For that exact URL and SHA-256
+only, the audit checks the ancestor release 13.0.0, retains the raw findings, and
+counts all except GHSA-rr9w-vmjp-9cg9 fixed by that commit. Tests exercise both
+affected ImageMath operators. This comparison cannot identify issues introduced
+only after 13.0.0. Once a fixed PyPI release ships, restore a released version,
+remove the temporary comparison and drop the PyScreeze development-version
+compatibility code in the Mednafen backend.
 
 ### Evidence and failure semantics
 
